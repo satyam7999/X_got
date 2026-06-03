@@ -1,0 +1,386 @@
+/* Cinematic Game of Thrones Design System */
+
+/* Reset and Core Variables */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Colors */
+  --bg-obsidian: #050505;
+  --bg-charcoal: #0e0e0d;
+  --bg-card-dark: #121211;
+  
+  /* House Theme Colors */
+  --color-gold: #c5a880;
+  --color-gold-bright: #f0d6b2;
+  --color-bronze: #8c6d41;
+  --color-crimson: #9e2323;
+  --color-crimson-bright: #e53e3e;
+  --color-ice: #9cc2e6;
+  --color-ice-bright: #c5e3fc;
+  --color-stark-grey: #a0aec0;
+  
+  /* Text Colors */
+  --text-light: #f5f6f8;
+  --text-muted: #a0a09d;
+  --text-dark: #1f2022;
+  
+  /* Glows & Gradients */
+  --gold-glow: 0 0 15px rgba(197, 168, 128, 0.25);
+  --crimson-glow: 0 0 15px rgba(158, 35, 35, 0.3);
+  --ice-glow: 0 0 15px rgba(156, 194, 230, 0.3);
+  --radial-bg: radial-gradient(circle at 50% 50%, #1c1c1a 0%, #050505 100%);
+  
+  /* Transitions */
+  --transition-smooth: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-fast: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  
+  /* Fonts */
+  --font-cinzel: var(--font-cinzel), serif;
+  --font-cinzel-deco: var(--font-cinzel-deco), serif;
+  --font-inter: var(--font-inter), sans-serif;
+}
+
+/* Global Page Setup */
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-light);
+  font-family: var(--font-inter);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-bronze);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* Base Headings & Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-cinzel);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--color-gold-bright);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+/* Film Grain Overlay */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0%200%20200%20200'%20xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter%20id='noise'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.75'%20numOctaves='3'%20stitchTiles='stitch'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  pointer-events: none;
+}
+
+/* Immersive Moving Fog/Mist */
+.fog-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.fog-layer {
+  position: absolute;
+  width: 200%;
+  height: 100%;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 1000 600' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='fog'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.015' numOctaves='4'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 1 0 1 0 0 1 0 0 1 0 1 0 0 0 0.25 0'/%3E%3C/filter%3E%3Crect width='1000' height='600' filter='url(%23fog)'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 50% 100%;
+}
+
+.fog-1 {
+  left: 0;
+  animation: moveFog 70s linear infinite;
+  opacity: 0.7;
+}
+
+.fog-2 {
+  left: 0;
+  animation: moveFog 110s linear infinite reverse;
+  opacity: 0.4;
+  top: 10%;
+}
+
+@keyframes moveFog {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Custom Interactive Audio Waves */
+.audio-visualizer {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 36px;
+  width: 48px;
+}
+
+.audio-bar {
+  width: 3px;
+  height: 15%;
+  background-color: var(--color-gold);
+  border-radius: 2px;
+  transition: height 0.15s ease;
+}
+
+.audio-active .audio-bar {
+  animation: bounceBar 1.2s ease infinite alternate;
+}
+
+.audio-active .audio-bar:nth-child(2) { animation-delay: 0.2s; animation-duration: 0.8s; }
+.audio-active .audio-bar:nth-child(3) { animation-delay: 0.4s; animation-duration: 1.4s; }
+.audio-active .audio-bar:nth-child(4) { animation-delay: 0.1s; animation-duration: 1s; }
+.audio-active .audio-bar:nth-child(5) { animation-delay: 0.5s; animation-duration: 0.7s; }
+
+@keyframes bounceBar {
+  0% { height: 15%; }
+  100% { height: 95%; }
+}
+
+/* Glassmorphic Luxury Cards */
+.cinematic-card {
+  background: linear-gradient(135deg, rgba(20, 20, 19, 0.7) 0%, rgba(10, 10, 9, 0.95) 100%);
+  border: 1px solid rgba(197, 168, 128, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+}
+
+.cinematic-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.8s ease;
+}
+
+.cinematic-card:hover {
+  border-color: rgba(197, 168, 128, 0.35);
+  transform: translateY(-5px);
+  box-shadow: var(--gold-glow), 0 15px 40px rgba(0, 0, 0, 0.7);
+}
+
+.cinematic-card:hover::before {
+  transform: translateX(100%);
+}
+
+/* Embossed Gold Details & Sword Accents */
+.gold-embossed-border {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  border: 1px dashed rgba(197, 168, 128, 0.25);
+  pointer-events: none;
+}
+
+.metal-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-bronze);
+  pointer-events: none;
+}
+
+.corner-tl { top: 12px; left: 12px; border-right: none; border-bottom: none; }
+.corner-tr { top: 12px; right: 12px; border-left: none; border-bottom: none; }
+.corner-bl { bottom: 12px; left: 12px; border-right: none; border-top: none; }
+.corner-br { bottom: 12px; right: 12px; border-left: none; border-top: none; }
+
+/* Custom Cursor Effects */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--color-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
+}
+
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-hovering {
+  width: 52px;
+  height: 52px;
+  background-color: rgba(197, 168, 128, 0.05);
+  border-color: var(--color-gold-bright);
+}
+
+/* Fire particles canvas */
+.particle-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  z-index: 1;
+  opacity: 0.65;
+}
+
+/* Responsive grid layout utilities */
+.cinematic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Text reveal styling */
+.text-reveal {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+
+/* Interactive Map Blueprint Elements */
+.map-blueprint {
+  background-image: 
+    radial-gradient(rgba(197, 168, 128, 0.08) 1.5px, transparent 1.5px),
+    linear-gradient(rgba(197, 168, 128, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(197, 168, 128, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px, 150px 150px, 150px 150px;
+  background-position: 0 0, 0 0, 0 0;
+  border: 1px solid rgba(197, 168, 128, 0.1);
+  background-color: #080807;
+  position: relative;
+}
+
+.map-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 10;
+}
+
+.hotspot-pulse {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(197, 168, 128, 0.35);
+  box-shadow: 0 0 10px var(--color-gold);
+  animation: pulseHotspot 2.5s infinite;
+  transform: translate(-50%, -50%);
+}
+
+.hotspot-inner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-gold-bright);
+  border: 2px solid var(--bg-obsidian);
+  transform: translate(-50%, -50%);
+}
+
+@keyframes pulseHotspot {
+  0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+}
+
+/* Voice Wave Animation details */
+.visual-playback-waves {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 16px;
+  height: 24px;
+}
+
+.wave-line {
+  width: 3px;
+  height: 6px;
+  background-color: var(--color-bronze);
+  border-radius: 2px;
+}
+
+.active-voice-playing .wave-line {
+  background-color: var(--color-gold);
+  animation: playVoiceWave 0.8s ease infinite alternate;
+}
+
+.active-voice-playing .wave-line:nth-child(2n) { animation-delay: 0.15s; }
+.active-voice-playing .wave-line:nth-child(3n) { animation-delay: 0.3s; }
+.active-voice-playing .wave-line:nth-child(4n) { animation-delay: 0.05s; }
+
+@keyframes playVoiceWave {
+  0% { height: 6px; }
+  100% { height: 24px; }
+}
+
+/* Responsive Overrides & Mobile Optimization */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.2rem !important;
+  }
+  h2 {
+    font-size: 1.8rem !important;
+  }
+  .cinematic-grid {
+    grid-template-columns: 1fr;
+    padding: 0 16px;
+  }
+  .custom-cursor, .custom-cursor-dot {
+    display: none !important;
+  }
+}
